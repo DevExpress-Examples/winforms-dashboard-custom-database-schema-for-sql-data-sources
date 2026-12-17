@@ -10,13 +10,13 @@ namespace Dashboard_CustomSchemaProvider {
             // Loads the specified columns in the Categories and Products tables.
             foreach (DBTable table in tables) {
                 if (table.Name == "Categories" && table.Columns.Count == 0) {
-                    DBColumn categoryIdColumn = new DBColumn { Name = "CategoryID", ColumnType = DBColumnType.Int32 };
+                    DBColumn categoryIdColumn = new DBColumn { Name = "CategoryID", ColumnType = DBColumnType.Int64 };
                     table.AddColumn(categoryIdColumn);
                     DBColumn categoryNameColumn = new DBColumn { Name = "CategoryName", ColumnType = DBColumnType.String };
                     table.AddColumn(categoryNameColumn);
                 }
                 if (table.Name == "Products" && table.Columns.Count == 0) {
-                    DBColumn categoryIdColumn = new DBColumn { Name = "CategoryID", ColumnType = DBColumnType.Int32 };
+                    DBColumn categoryIdColumn = new DBColumn { Name = "CategoryID", ColumnType = DBColumnType.Int64 };
                     table.AddColumn(categoryIdColumn);
                     DBColumn productNameColumn = new DBColumn { Name = "ProductName", ColumnType = DBColumnType.String };
                     table.AddColumn(productNameColumn);
@@ -38,9 +38,9 @@ namespace Dashboard_CustomSchemaProvider {
         }
 
         public DBTable[] GetTables(SqlDataConnection connection, params string[] tableList) {
-            // Loads only the Categories and Products tables for the nwind.mdb database connection.
-            var cp = connection.ConnectionParameters as Access97ConnectionParameters;
-            if (cp != null && cp.FileName.Contains("nwind.mdb")) {
+            // Loads only the Categories and Products tables for the nwind.db database connection.
+            var cp = connection.ConnectionParameters as SQLiteConnectionParameters;
+            if (cp != null && cp.FileName.Contains("nwind.db")) {
                 if (tables != null) {
                     return tables;
                 }
