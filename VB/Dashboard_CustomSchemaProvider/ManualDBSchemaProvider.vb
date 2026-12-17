@@ -14,14 +14,14 @@ Namespace Dashboard_CustomSchemaProvider
             ' Loads the specified columns in the Categories and Products tables.
             For Each table As DBTable In tables
                 If Equals(table.Name, "Categories") AndAlso table.Columns.Count = 0 Then
-                    Dim categoryIdColumn As DBColumn = New DBColumn With {.Name = "CategoryID", .ColumnType = DBColumnType.Int64}
+                    Dim categoryIdColumn As DBColumn = New DBColumn With {.Name = "CategoryID", .ColumnType = DBColumnType.Int32}
                     table.AddColumn(categoryIdColumn)
                     Dim categoryNameColumn As DBColumn = New DBColumn With {.Name = "CategoryName", .ColumnType = DBColumnType.String}
                     table.AddColumn(categoryNameColumn)
                 End If
 
                 If Equals(table.Name, "Products") AndAlso table.Columns.Count = 0 Then
-                    Dim categoryIdColumn As DBColumn = New DBColumn With {.Name = "CategoryID", .ColumnType = DBColumnType.Int64}
+                    Dim categoryIdColumn As DBColumn = New DBColumn With {.Name = "CategoryID", .ColumnType = DBColumnType.Int32}
                     table.AddColumn(categoryIdColumn)
                     Dim productNameColumn As DBColumn = New DBColumn With {.Name = "ProductName", .ColumnType = DBColumnType.String}
                     table.AddColumn(productNameColumn)
@@ -39,9 +39,9 @@ Namespace Dashboard_CustomSchemaProvider
         End Function
 
         Public Function GetTables(ByVal connection As SqlDataConnection, ParamArray tableList As String()) As DBTable() Implements IDBSchemaProviderEx.GetTables
-            ' Loads only the Categories and Products tables for the nwind.db database connection.
-            Dim cp = TryCast(connection.ConnectionParameters, SQLiteConnectionParameters)
-            If cp IsNot Nothing AndAlso cp.FileName.Contains("nwind.db") Then
+            ' Loads only the Categories and Products tables for the nwind.mdb database connection.
+            Dim cp = TryCast(connection.ConnectionParameters, Access97ConnectionParameters)
+            If cp IsNot Nothing AndAlso cp.FileName.Contains("nwind.mdb") Then
                 If tables IsNot Nothing Then
                     Return tables
                 End If

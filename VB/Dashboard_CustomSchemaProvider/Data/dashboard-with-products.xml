@@ -3,11 +3,12 @@
   <Title Text="Dashboard" />
   <DataSources>
     <SqlDataSource Name="SQL Data Source 1" ComponentName="dashboardSqlDataSource1">
-      <Connection Name="nwind" ProviderKey="SQLite">
+      <Connection Name="nwind" ProviderKey="Access97">
         <Parameters>
-          <Parameter Name="database" Value="Data\nwind.db" />
+          <Parameter Name="database" Value="Data\nwind.mdb" />
           <Parameter Name="read only" Value="1" />
           <Parameter Name="generateConnectionHelper" Value="false" />
+          <Parameter Name="userid" Value="" />
           <Parameter Name="password" Value="" />
         </Parameters>
       </Connection>
@@ -36,7 +37,7 @@
             <Field Name="CategoryName" Type="String" />
             <Field Name="ProductName" Type="String" />
             <Field Name="CompanyName" Type="String" />
-            <Field Name="ProductID" Type="Int64" />
+            <Field Name="ProductID" Type="Int32" />
           </View>
         </DataSet>
       </ResultSchema>
